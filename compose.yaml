@@ -1,0 +1,38 @@
+﻿
+services:
+  ddd-ecomerce:
+    image: ddd-ecomerce
+    container_name: ddd-ecomerce
+    build:
+      context: .
+      dockerfile: DDD-Ecomerce/Dockerfile
+    ports:
+      - "7070:7070"
+    depends_on:
+      - postgres
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=ddd_ecomerce_db;Username=postgres;Password=postgres
+    networks:
+      - ddd-network
+
+  postgres:
+    image: postgres:16
+    container_name: ddd-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: ddd_ecomerce_db
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - ddd-network
+
+volumes:
+  postgres_data:
+
+networks:
+  ddd-network:
+    driver: bridge

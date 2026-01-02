@@ -1,0 +1,19 @@
+
+.idea/
+*.sln.iml
+
+## Build results
+bin/
+obj/
+out/
+artifacts/
+
+
+## NuGet
+*.nupkg
+*.snupkg
+packages/
+.nuget/
+
+## Dotnet tools
+.dotnet/
